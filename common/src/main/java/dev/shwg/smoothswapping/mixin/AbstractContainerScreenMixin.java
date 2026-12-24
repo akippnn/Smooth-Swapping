@@ -43,6 +43,26 @@ public abstract class AbstractContainerScreenMixin {
     @Unique
     private Screen smooth_Swapping$currentScreen = null;
 
+    @Inject(method = "extractContents", at = @At("HEAD"))
+    private void smooth_Swapping$beginContents(GuiGraphicsExtractor context, CallbackInfo ci) {
+        SmoothSwapping.renderingContainer = true;
+    }
+
+    @Inject(method = "extractContents", at = @At("RETURN"))
+    private void smooth_Swapping$endContents(GuiGraphicsExtractor context, CallbackInfo ci) {
+        SmoothSwapping.renderingContainer = false;
+    }
+
+    @Inject(method = "extractCarriedItem", at = @At("HEAD"))
+    private void smooth_Swapping$beginCarried(GuiGraphicsExtractor context, CallbackInfo ci) {
+        SmoothSwapping.renderingContainer = true;
+    }
+
+    @Inject(method = "extractCarriedItem", at = @At("RETURN"))
+    private void smooth_Swapping$endCarried(GuiGraphicsExtractor context, CallbackInfo ci) {
+        SmoothSwapping.renderingContainer = false;
+    }
+
     @Inject(method = "extractRenderState", at = @At("HEAD"))
     public void onRender(GuiGraphicsExtractor context, CallbackInfo ci) {
         try {

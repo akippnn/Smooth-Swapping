@@ -259,7 +259,6 @@ public abstract class GuiGraphicsExtractorMixin {
 
     @Unique
     private boolean smooth_Swapping$isHotbar() {
-        float xOffset = pose.m20();
-        return Math.round(xOffset) <= 0;
+        return !SmoothSwapping.renderingContainer && Math.round(pose.m20()) <= 0;
     }
 }
