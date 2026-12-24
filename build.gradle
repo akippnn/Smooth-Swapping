@@ -59,6 +59,7 @@ subprojects {
 
     processResources {
         inputs.property "version", project.version
+        from("${rootProject.projectDir}/LICENSE")
 
         filesMatching(["*.mixins.json", "*.mod.json", "META-INF/*mods.toml"]) {
             expand "version": project.version
