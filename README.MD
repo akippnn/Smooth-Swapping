@@ -1,3 +1,5 @@
+> Unofficial build of Smooth Swapping for Minecraft 26.4 for the Agartha pack. Smooth Swapping is made by Schauweg; the original is at https://github.com/Schauweg/Smooth-Swapping. Please do not report problems with this build there.
+
 <h1 align="center">Smooth Swapping</h1>
 
 ---
